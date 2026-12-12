@@ -9,6 +9,7 @@ Marketing site for Math Magic, published at https://mathmagicfun.info.
 | `mathmagicfun.info` (and `www`) | This marketing site | Netlify, deploys `main` | Netlify DNS |
 | `app.mathmagicfun.info` | The web app (`sshodhan/v0-math-app-for-kids`) | Vercel | Netlify DNS, `CNAME app → cf975da5d938aaea.vercel-dns-017.com` |
 | `sshodhan.vercel.app` | Same web app, original address | Vercel | Vercel |
+| `app.mathmagicfun.com` | Same web app, second address | Vercel | GoDaddy DNS, `CNAME app → cf975da5d938aaea.vercel-dns-017.com` |
 | `mathmagicfun.com` | Forwards to `mathmagicfun.info` | GoDaddy forwarding | GoDaddy |
 
 - Every Try Free / app link on this site points at `https://app.mathmagicfun.info/`.
