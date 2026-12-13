@@ -1,7 +1,7 @@
 /**
  * First-party campaign attribution for links into the web app.
  *
- * The web app (sshodhan.vercel.app) captures utm_source / utm_medium /
+ * The web app (app.mathmagicfun.info) captures utm_source / utm_medium /
  * utm_campaign from its landing URL (first-touch, stored locally — see
  * docs/ACQUISITION_ATTRIBUTION.md in the app repo). This site does not run
  * any analytics of its own here; it only decorates outbound app links:
@@ -14,7 +14,10 @@
  * Explicit UTM params already present on a link are never overwritten.
  */
 (function () {
-    var APP_HOST = 'sshodhan.vercel.app';
+    var APP_HOST = 'app.mathmagicfun.info';
+    // The app's earlier address still serves the same app; keep tagging any
+    // link that uses it so attribution doesn't silently drop.
+    var APP_HOSTS = [APP_HOST, 'sshodhan.vercel.app'];
     var KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
     var STORAGE_KEY = 'mm_site_utm';
 
@@ -47,11 +50,13 @@
     }
 
     function decorate() {
-        var links = document.querySelectorAll('a[href*="' + APP_HOST + '"]');
+        var links = document.querySelectorAll(APP_HOSTS.map(function (h) {
+            return 'a[href*="' + h + '"]';
+        }).join(','));
         Array.prototype.forEach.call(links, function (a) {
             try {
                 var url = new URL(a.href);
-                if (url.hostname !== APP_HOST) return;
+                if (APP_HOSTS.indexOf(url.hostname) === -1) return;
                 KEYS.forEach(function (k) {
                     if (inbound[k] && !url.searchParams.has(k)) {
                         url.searchParams.set(k, inbound[k]);

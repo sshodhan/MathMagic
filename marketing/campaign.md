@@ -1,7 +1,7 @@
 # Math Magic — User Recruitment Campaign
 
 **Audience:** Parents of upper-elementary kids (grades 3–5, ages 8–12; app curriculum is Grade-5-centered)
-**Goal:** Drive web-app trials (`https://sshodhan.vercel.app/`) and Android beta signups (`/beta.html`)
+**Goal:** Drive web-app trials (`https://app.mathmagicfun.info/`) and Android beta signups (`/beta.html`)
 **Site:** https://mathmagicfun.info/
 
 > ✅ **Facts verified against the app repo** (`sshodhan/v0-math-app-for-kids`, 2026-07-18):
@@ -159,7 +159,7 @@ persisted) and stamps them onto the Statsig funnel events `session_started` →
 `three_problems_completed` → `conversion`. No conversions are ever sent to ad networks.
 
 **How to use it:**
-- **Paid creatives optimized for app trials land directly on the web app** with UTMs: `https://sshodhan.vercel.app/?utm_source=...&utm_medium=paid&utm_campaign=...`. Ads that land on marketing pages (e.g. /parents/) no longer lose the source — `js/attribution.js` forwards inbound UTMs onto every app CTA for the rest of the session.
+- **Paid creatives optimized for app trials land directly on the web app** with UTMs: `https://app.mathmagicfun.info/?utm_source=...&utm_medium=paid&utm_campaign=...`. Ads that land on marketing pages (e.g. /parents/) no longer lose the source — `js/attribution.js` forwards inbound UTMs onto every app CTA for the rest of the session.
 - **Ordinary site-to-app launches** are tagged `utm_source=mathmagicfun` / `utm_medium=referral` / `utm_campaign=site-<page>` by the same script, so "web-app launches from the site" is measurable in Statsig.
 - **UTM convention (inbound campaigns):** `utm_source={reddit|facebook|pinterest|newsletter|substack}`, `utm_medium={organic|paid|email}`, `utm_campaign=parents-launch-2026q3`
 - **Report in Statsig:** segment the funnel by `acquisitionCampaign`/`acquisitionSource`; combine with each ad platform's billing dashboard for cost-per-signup / cost-per-activated-user. **Parent Hub opt-in rate = digest opt-ins ÷ activated accounts** (`onboarding_account_created`).
